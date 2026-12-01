@@ -7,6 +7,11 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
+  nitro: {
+    // Build a standalone Node.js server (.output/server/index.mjs) for Hostinger/self-hosting.
+    // Inside Lovable's sandbox, @lovable.dev/vite-tanstack-config overrides this to cloudflare-module.
+    preset: "node-server",
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
